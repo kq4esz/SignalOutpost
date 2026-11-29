@@ -20,12 +20,14 @@ const list = document.getElementById("tle-list");
 const count = document.getElementById("tle-count");
 const status = document.getElementById("tle-status");
 const pushButton = document.getElementById("tle-push");
+const BUNDLED_TLE_URL = new URL("../data/satellites-default.tle", import.meta.url);
 
 const profilesById = new Map(SATELLITES.map((satellite) => [satellite.id, satellite]));
 const selected = new Set(DEFAULT_SELECTED_IDS);
 let catalog = null;
 let fmRecords = [];
 let busy = false;
+let catalogLoading = true;
 
 const el = (tag, className, text) => {
 	const node = document.createElement(tag);
@@ -45,7 +47,7 @@ function checkedIds() {
 
 function selectedBundle() {
 	const ids = checkedIds();
-	if (!catalog) throw new Error("Load a local TLE file or paste TLE entries first.");
+	if (!catalog) throw new Error("Load a TLE catalog first.");
 	if (!ids.length) throw new Error("Select at least one FM satellite.");
 	if (ids.length > MAX_SELECTED) throw new Error(`Select no more than ${MAX_SELECTED} satellites.`);
 	return buildTleBundle(catalog, ids);
@@ -55,7 +57,7 @@ function renderList() {
 	list.replaceChildren();
 	searchInput.disabled = busy || !catalog;
 	if (!catalog) {
-		list.append(el("p", "tle-empty", "Load a local TLE file or paste TLE entries to choose satellites."));
+		list.append(el("p", "tle-empty", catalogLoading ? "Loading the included TLE catalog…" : "The included catalog could not be loaded. Choose a local file or paste TLE entries to continue."));
 		count.textContent = "";
 		pushButton.disabled = true;
 		return;
@@ -136,9 +138,7 @@ fileInput.addEventListener("change", async () => {
 		textInput.value = text;
 		loadText(text, file.name);
 	} catch (error) {
-		catalog = null;
-		fmRecords = [];
-		renderList();
+		if (!catalog) renderList();
 		setStatus(error.message || String(error), "bad");
 	}
 });
@@ -147,12 +147,25 @@ loadButton.addEventListener("click", () => {
 	try {
 		loadText(textInput.value, "Pasted TLE data");
 	} catch (error) {
-		catalog = null;
-		fmRecords = [];
-		renderList();
+		if (!catalog) renderList();
 		setStatus(error.message || String(error), "bad");
 	}
 });
+
+async function loadBundledCatalog() {
+	try {
+		const response = await fetch(BUNDLED_TLE_URL);
+		if (!response.ok) throw new Error(`HTTP ${response.status}`);
+		const text = await response.text();
+		catalogLoading = false;
+		textInput.value = text;
+		loadText(text, "Included TLE catalog (2026-11-28 snapshot)");
+	} catch (error) {
+		catalogLoading = false;
+		renderList();
+		setStatus(`Could not load the included TLE catalog: ${error.message || String(error)}. You can load a local file or paste TLEs.`, "bad");
+	}
+}
 
 searchInput.addEventListener("input", renderList);
 
@@ -205,3 +218,4 @@ pushButton.addEventListener("click", async () => {
 });
 
 renderList();
+loadBundledCatalog();

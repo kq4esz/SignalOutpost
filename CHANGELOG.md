@@ -1,3 +1,10 @@
+## v1.1.3 — Preloaded offline satellite selection
+
+### Added
+
+- Added an included satellite TLE snapshot so FM satellite checkboxes and the default ISS, SO-50, and AO-91 selection appear without importing a file.
+- Kept local file and pasted TLE imports for refreshing the catalog, and documented the snapshot date and freshness limit.
+
 ## v1.1.2 — Offline satellite TLE programming
 
 ### Added

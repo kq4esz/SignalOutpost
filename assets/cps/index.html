@@ -62,14 +62,14 @@
 		<div id="satellite-view" class="offline-tool-view" hidden>
 			<section class="tle-tool" aria-labelledby="tle-title">
 				<h2 id="tle-title">Satellite TLE Programming</h2>
-				<p class="lead">Load a local TLE file or paste TLE data, choose up to 10 FM satellites, then write them to a DM-32UV or MD-UV380 running firmware with satellite support. This tool works offline and does not download TLEs.</p>
+				<p class="lead">Choose up to 10 FM satellites from the included TLE list and write them to a DM-32UV or MD-UV380 running firmware with satellite support. The included list works offline; load a newer local TLE file when you have one.</p>
 				<div class="tle-source">
-					<label class="tle-file-label" for="tle-file">Choose a local TLE file</label>
+					<label class="tle-file-label" for="tle-file">Refresh from a local TLE file</label>
 					<input id="tle-file" type="file" accept=".tle,.txt,.3le,text/plain" aria-describedby="tle-file-help">
-					<p id="tle-file-help" class="small muted">Use a standard named TLE catalog with satellite name, line 1 and line 2. Files up to 1 MB are accepted; TLEs older than 30 days are rejected, so refresh the file before going offline.</p>
-					<label for="tle-text">Or paste TLE data</label>
+					<p id="tle-file-help" class="small muted">The built-in catalog is a dated snapshot. For current orbital data, load a standard named TLE catalog with satellite name, line 1 and line 2. Files up to 1 MB are accepted; selected TLEs older than 30 days are rejected.</p>
+					<label for="tle-text">Or paste newer TLE data</label>
 					<textarea id="tle-text" rows="7" spellcheck="false" placeholder="Paste a named TLE catalog here"></textarea>
-					<button id="tle-load" class="btn" type="button">Load pasted TLEs</button>
+					<button id="tle-load" class="btn" type="button">Use pasted TLEs</button>
 				</div>
 				<div class="tle-selection-head">
 					<div><strong>Choose up to 10 FM satellites</strong><div id="tle-count" class="small muted" aria-live="polite"></div></div>
@@ -78,7 +78,7 @@
 				<div id="tle-list" class="tle-list" aria-label="Satellite TLE selection"></div>
 				<p class="notice info">Programming replaces the radio’s satellite TLE and frequency profile lists with the checked satellites. Unchecked satellites are removed. Your codeplug channels and zones are not changed.</p>
 				<div class="tle-actions">
-					<p id="tle-status" role="status" aria-live="polite">Load a local TLE file or paste TLE entries to begin.</p>
+					<p id="tle-status" role="status" aria-live="polite">Loading the included satellite catalog…</p>
 					<button id="tle-push" class="btn btn-primary" type="button" disabled>Program checked satellites</button>
 				</div>
 			</section>
