@@ -15,15 +15,18 @@ same release includes the current DM-32UV firmware image, manifest, checksum, an
 
 ## Install and use
 
-1. Run `Signal-Outpost-CPS-1.1.1-x64-Setup.exe` and complete the installer.
+1. Run `Signal-Outpost-CPS-1.1.2-x64-Setup.exe` and complete the installer.
 2. Open **Signal Outpost CPS** from the Start menu or desktop.
 3. Connect the DM-32UV or a supported MD-UV380 family programming cable and use **Choose COM port** in the CPS header to select it from Windows' installed COM port list. For direct codeplug read/write, the radio must run compatible RadioFoundry firmware.
-4. Use **Read from Radio** or **Write to Radio** for codeplug programming, or open **Firmware** to select a GitHub DM-32UV firmware release or local image.
+4. Use **Read from Radio** or **Write to Radio** for codeplug programming. Open **Satellite TLE** to select satellites from a local TLE file or pasted catalog and program them, or open **Firmware** to select a GitHub DM-32UV firmware release or local image.
 
 Codeplug editing and radio programming work offline; codeplug data stays in this computer's app storage and is sent to
-the radio only when you choose a read or write operation. Internet access is needed to check CPS updates or list and
-download published firmware. Firmware flashing is a separate user-started operation in the **Firmware** section; the
-selected image is checked locally and is never fetched from a build service.
+the radio only when you choose a read or write operation. The **Satellite TLE** tool also works offline and does not
+fetch orbital data: load a local catalog and choose which supported FM satellites to install. It replaces the radio's
+satellite inventory and frequency profiles, while leaving channels and zones unchanged. Use firmware with the
+`SATELLITE_TLE` feature on either supported radio. Internet access is needed to check CPS updates or list and download
+published firmware. Firmware flashing is a separate user-started operation in the **Firmware** section; the selected
+image is checked locally and is never fetched from a build service.
 
 ## Firmware distribution
 

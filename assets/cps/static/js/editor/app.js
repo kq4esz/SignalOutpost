@@ -1124,6 +1124,13 @@ async function dropConnection() {
 	refresh();
 }
 
+// The satellite tool shares this page's selected COM port. Release the editor's persistent stream before it opens
+// that port, so the two tools never read from or close each other's connection.
+export async function releaseRadioForSatellite() {
+	if (radioBusy) throw new Error("The codeplug editor is using the radio. Wait for its current operation to finish, then try again.");
+	await dropConnection();
+}
+
 // --- Undo ---
 
 function undo() {

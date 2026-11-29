@@ -138,8 +138,10 @@ for (const tab of toolTabs) tab.addEventListener("click", () => {
 		button.setAttribute("aria-selected", String(active));
 	}
 	const codeplug = document.getElementById("codeplug-view");
+	const satellite = document.getElementById("satellite-view");
 	const firmware = document.getElementById("firmware-view");
 	codeplug.hidden = view !== "codeplug";
+	satellite.hidden = view !== "satellite";
 	firmware.hidden = view !== "firmware";
 	if (view === "firmware" && !firmwareLoaded) {
 		document.getElementById("firmware-frame").src = "./firmware.html?local=1&reporting=0#radio=dm32";

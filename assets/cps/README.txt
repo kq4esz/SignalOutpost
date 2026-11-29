@@ -1,9 +1,9 @@
-Signal Outpost CPS — offline DM-32UV codeplug programmer
+Signal Outpost CPS — offline DM-32UV and MD-UV380 programmer
 
 START
-1. Install Signal-Outpost-CPS-1.0.6-x64-Setup.exe and open Signal Outpost CPS from the Start menu.
+1. Install Signal-Outpost-CPS-1.1.2-x64-Setup.exe and open Signal Outpost CPS from the Start menu.
 2. Use Choose COM port to select the programming cable from the Windows COM port list. The desktop app can list ports such as COM4 even when Chromium's device picker omits the adapter.
-3. Use Read from Radio or Write to Radio for codeplug work, or choose Firmware to install a local DM-32UV image.
+3. Use Read from Radio or Write to Radio for codeplug work, choose Satellite TLE to program local orbital data, or choose Firmware to install a local DM-32UV image.
 
 The optional Launch-Signal-Outpost-CPS.cmd browser launcher is a Web Serial fallback. Browser security prevents it from listing every Windows COM port; if the cable is missing from the browser chooser, use the installed desktop app.
 
@@ -27,6 +27,13 @@ FIRMWARE INSTALLATION
 The Firmware tab accepts a local .bin image and an optional matching release manifest. It validates the image for the
 DM-32UV and flashes it with the C-SKY stub workflow. The radio must be in the state requested by the installer; keep
 the battery charged and cable connected throughout the transfer. The CPS does not build firmware or download an image.
+
+SATELLITE TLE PROGRAMMING
+The Satellite TLE tool accepts named TLE catalogs from a local file or pasted text. It validates orbital records,
+then writes the checked satellites and their bundled FM frequency profiles to the radio over the selected COM port.
+The radio must run firmware with the SATELLITE_TLE feature. The write replaces the radio's satellite TLE and profile
+lists, but does not change codeplug channels or zones. A TLE file is not included; obtain current orbital data
+separately and load it from the computer. This tool works offline and does not download TLEs.
 
 OFFLINE LIMITS
 DMR ID data can be loaded from a local user.csv or compatible CSV. RadioID web lookup and download links are disabled

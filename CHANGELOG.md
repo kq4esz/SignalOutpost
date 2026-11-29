@@ -1,3 +1,10 @@
+## v1.1.2 — Offline satellite TLE programming
+
+### Added
+
+- Added an offline Satellite TLE tool for loading a local TLE catalog or pasted entries, selecting up to 10 supported FM satellites, and programming TLEs plus frequency profiles to DM-32UV and MD-UV380 radios.
+- The CPS verifies installed satellite IDs, epochs, and frequency profiles after writing; satellite programming leaves codeplug channels and zones untouched.
+
 ## v1.1.1 — Add MD-UV380 codeplug support
 
 ### Added
