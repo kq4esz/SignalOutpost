@@ -1,3 +1,9 @@
+## v1.1.5 — Fix satellite programming band check
+
+### Fixed
+
+- Defined the radio GET_VIEW command used to check supported bands before writing satellite TLE data.
+
 ## v1.1.4 — Grid satellite selector
 
 ### Changed

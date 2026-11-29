@@ -15,7 +15,7 @@ same release includes the current DM-32UV firmware image, manifest, checksum, an
 
 ## Install and use
 
-1. Run `Signal-Outpost-CPS-1.1.4-x64-Setup.exe` and complete the installer.
+1. Run `Signal-Outpost-CPS-1.1.5-x64-Setup.exe` and complete the installer.
 2. Open **Signal Outpost CPS** from the Start menu or desktop.
 3. Connect the DM-32UV or a supported MD-UV380 family programming cable and use **Choose COM port** in the CPS header to select it from Windows' installed COM port list. For direct codeplug read/write, the radio must run compatible RadioFoundry firmware.
 4. Use **Read from Radio** or **Write to Radio** for codeplug programming. Open **Satellite TLE** to select satellites from a local TLE file or pasted catalog and program them, or open **Firmware** to select a GitHub DM-32UV firmware release or local image.
