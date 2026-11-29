@@ -86,8 +86,10 @@ function renderList() {
 		const id = el("span", "tle-id", `NORAD ${record.catalog_id}`);
 		const freqs = el("span", "tle-frequencies", `RX ${(profile.rxHz / 1e6).toFixed(3)} MHz · TX ${(profile.txHz / 1e6).toFixed(3)} MHz`);
 		const epoch = new Date(tleEpochMilliseconds(record.line1, record.catalog_id));
-		const epochText = el("span", "tle-epoch", `Epoch ${epoch.toISOString().slice(0, 10)}`);
-		row.append(check, name, id, freqs, epochText);
+		const meta = el("span", "tle-meta");
+		meta.append(id, document.createTextNode(" · "), freqs);
+		row.title = `TLE epoch ${epoch.toISOString().slice(0, 10)}`;
+		row.append(check, name, meta);
 		list.append(row);
 	}
 	if (!matches.length) list.append(el("p", "tle-empty", "No supported FM satellites match this filter."));

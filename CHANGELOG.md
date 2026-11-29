@@ -1,3 +1,9 @@
+## v1.1.4 — Grid satellite selector
+
+### Changed
+
+- Arranged satellite choices in a compact three-column grid on desktop, two columns on smaller screens, and one column on phones.
+
 ## v1.1.3 — Preloaded offline satellite selection
 
 ### Added
