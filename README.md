@@ -1,8 +1,12 @@
 # Signal Outpost CPS
 
-Signal Outpost CPS is an offline Windows desktop app for programming the Baofeng DM-32UV codeplug. It packages the
-Signal Outpost branded CPS bundle and opens it in a desktop window. Radio programming remains local to the PC and
-uses the selected USB serial programming cable.
+Signal Outpost CPS is an offline Windows desktop app for editing and programming codeplugs on the Baofeng DM-32UV and
+TYT MD-UV380. Direct radio read/write uses the Signal Outpost codeplug protocol in compatible RadioFoundry firmware;
+the MD-UV380 must already run that firmware. The included firmware installer currently supports the DM-32UV.
+Radio programming remains local to the PC and uses the selected USB serial programming cable.
+
+Stock TYT MD-UV380 family codeplug memory images can be opened and converted in the editor. Native TYT CPS `.rdt`
+files are not supported directly; convert those to qdmr YAML first.
 
 ## Download
 
@@ -11,10 +15,10 @@ same release includes the current DM-32UV firmware image, manifest, checksum, an
 
 ## Install and use
 
-1. Run `Signal-Outpost-CPS-1.0.9-x64-Setup.exe` and complete the installer.
+1. Run `Signal-Outpost-CPS-1.1.1-x64-Setup.exe` and complete the installer.
 2. Open **Signal Outpost CPS** from the Start menu or desktop.
-3. Connect the DM-32UV programming cable and use **Choose COM port** in the CPS header to select it from Windows' installed COM port list.
-4. Use **Read from Radio** or **Write to Radio** for codeplug programming, or open **Firmware** to select a GitHub firmware release or local image.
+3. Connect the DM-32UV or a supported MD-UV380 family programming cable and use **Choose COM port** in the CPS header to select it from Windows' installed COM port list. For direct codeplug read/write, the radio must run compatible RadioFoundry firmware.
+4. Use **Read from Radio** or **Write to Radio** for codeplug programming, or open **Firmware** to select a GitHub DM-32UV firmware release or local image.
 
 Codeplug editing and radio programming work offline; codeplug data stays in this computer's app storage and is sent to
 the radio only when you choose a read or write operation. Internet access is needed to check CPS updates or list and

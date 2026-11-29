@@ -1232,8 +1232,11 @@ async function start() {
 	initReporting({ tool: "editor", context: reportContext, attachments: reportFiles });
 	root.replaceChildren(h("div", { class: "ed-head" }, toolbar, status), messages, tabs, view);
 	try {
-		const r = await fetch(`${ROOT}data/radios.json`);
-		S.radios = (await r.json()).radios || [];
+		const [r, cps] = await Promise.all([
+			fetch(`${ROOT}data/radios.json`).then((x) => x.json()),
+			fetch(`${ROOT}data/codeplug-radios.json`).then((x) => x.ok ? x.json() : { radios: [] }).catch(() => ({ radios: [] })),
+		]);
+		S.radios = [...(r.radios || []), ...(cps.radios || [])];
 	} catch {
 		S.radios = [];
 	}

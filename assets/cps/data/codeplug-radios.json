@@ -1,0 +1,21 @@
+{
+  "radios": [
+    {
+      "id": "mduv380",
+      "name": "TYT MD-UV380",
+      "model": "MD-UV380",
+      "maker": "TYT",
+      "kind": "handheld",
+      "codeplug": {
+        "base": 0,
+        "end": 14680064,
+        "tftp": true,
+        "names": [
+          "MD-UV380",
+          "MD-UV380 10W",
+          "mduv380"
+        ]
+      }
+    }
+  ]
+}

@@ -1,3 +1,10 @@
+## v1.1.1 — Add MD-UV380 codeplug support
+
+### Added
+
+- Added MD-UV380 codeplug read/write support for radios running compatible RadioFoundry firmware.
+- Kept the MD-UV380 codeplug profile separate from the DM-32UV-only firmware installer.
+
 ## v1.1.0 — Publish firmware v1.0.0 and retire the old image
 
 ### Added
