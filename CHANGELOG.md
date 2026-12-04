@@ -1,3 +1,10 @@
+## v1.1.6 — Add the menu icon firmware build
+
+### Added
+
+- Added the DM-32UV `v26.12.1` menu icon firmware and matching manifest to the CPS firmware releases.
+- The release image contains application firmware only; the CPS stub update keeps the radio's codec.
+
 ## v1.1.5 — Fix satellite programming band check
 
 ### Fixed

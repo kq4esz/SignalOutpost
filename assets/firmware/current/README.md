@@ -1,14 +1,21 @@
-# Signal Outpost DM-32UV firmware v1.0.0
+# Current DM-32UV firmware
 
 - Board: Baofeng DM-32UV (`dm32`)
-- Firmware version: `v1.0.0`
-- Image: `signal-outpost-dm32-v1.0.0.bin`
+- Firmware version: `v26.12.1`
+- CPS display name: Signal Outpost — DM-32UV — v26.12.1 Menu Icons
+- Image: `signal-outpost-dm32uv-v26.12.1-menu-icons.bin`
 - Build ID: `b4c6d8b1-dirty`
-- Codec: not included; this release contains application firmware only
-- Changes: updated digital receive AGC response for testing. Enable **Settings → Sound → Digital RX AGC** on the radio.
+- Variant: `dm32-sstv-aprs-hotspot-sfr`
+- Image size: 718,436 bytes
+- Image SHA-256: `40b745e2989f527b5eaac12e29f6f346120da981ef75c5f16dcf7bb6e8166c31`
+- Codec: not included; this is application firmware only
+- Flash route: RadioFoundry stub
 
-This experimental build retains the prior DMR, P25, NXDN, YSF, GPS, GPS sky plot, satellite TLE, APRS, SSTV, hotspot and SFR feature set. The volume overlay remains disabled. D-Star is not included.
+This build updates the menu icons to bold 20 px pixel art. Menu text, labels, numbers, and row layout are unchanged.
+The build has not yet been visually confirmed on a radio.
 
-The image is intended for an already installed Signal Outpost radio updated through its stub route, which leaves the radio's codec slot intact. A factory update route erases the codec slot; use a codec source from your own stock firmware if the CPS asks for one. No stock firmware or codec binary is included here.
+The CPS checks the image against its matching manifest before flashing. Use the stub route on a radio already running
+compatible Signal Outpost firmware; the stub writes the application image while keeping the codec slot intact. Back up
+the codeplug first and keep the radio powered and connected until flashing finishes. Keep a known-good recovery path.
 
-Back up the codeplug first, verify the downloaded image against `SHA256SUMS.txt`, and keep a known-good recovery path available. Real-radio AGC behavior has not yet been confirmed.
+No stock firmware or codec binary is included in this package.

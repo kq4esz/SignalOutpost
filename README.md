@@ -15,7 +15,7 @@ same release includes the current DM-32UV firmware image, manifest, checksum, an
 
 ## Install and use
 
-1. Run `Signal-Outpost-CPS-1.1.5-x64-Setup.exe` and complete the installer.
+1. Run `Signal-Outpost-CPS-1.1.6-x64-Setup.exe` and complete the installer.
 2. Open **Signal Outpost CPS** from the Start menu or desktop.
 3. Connect the DM-32UV or a supported MD-UV380 family programming cable and use **Choose COM port** in the CPS header to select it from Windows' installed COM port list. For direct codeplug read/write, the radio must run compatible RadioFoundry firmware.
 4. Use **Read from Radio** or **Write to Radio** for codeplug programming. Open **Satellite TLE** to select satellites from a local TLE file or pasted catalog and program them, or open **Firmware** to select a GitHub DM-32UV firmware release or local image.
@@ -34,7 +34,7 @@ build service.
 
 The current test firmware is kept in `assets/firmware/current/` with its release manifest and SHA-256 file. Firmware
 files attached to public GitHub releases appear in the Firmware version list, grouped by unique image. The current
-image is named **Signal Outpost Blue — DM-32UV — v26.11.25** and requires the RadioFoundry stub route. Local `.bin`
+image is named **Signal Outpost — DM-32UV — v26.12.1 Menu Icons** and requires the RadioFoundry stub route. Local `.bin`
 files with a matching `.json` manifest remain supported. New firmware packages use the name format
 `signal-outpost-dm32uv-v<radio-version>-<variant>.bin`; the matching manifest sets `display_name` for the CPS picker.
 
