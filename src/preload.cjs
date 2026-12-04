@@ -8,6 +8,7 @@ const subscribe = (channel, callback) => {
 };
 
 contextBridge.exposeInMainWorld('signalOutpostNative', Object.freeze({
+  platform: process.platform,
   listSerialPorts: () => ipcRenderer.invoke('signal-outpost:serial-list'),
   listFirmwareReleases: () => ipcRenderer.invoke('signal-outpost:firmware-list'),
   downloadFirmwareAsset: (assetId) => ipcRenderer.invoke('signal-outpost:firmware-download', assetId),

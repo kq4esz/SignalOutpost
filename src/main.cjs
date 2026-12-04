@@ -11,7 +11,7 @@ const PORT = 8776;
 const APP_ORIGIN = `http://${HOST}:${PORT}`;
 
 // Programming cables can use USB-serial chipsets on Chromium's default Web Serial blocklist.
-// The CPS validates the selected device before opening it, so make those COM ports selectable.
+// The CPS validates the selected device before opening it, so make those serial ports selectable.
 app.commandLine.appendSwitch('disable-serial-blocklist');
 
 const MIME_TYPES = new Map([
@@ -140,6 +140,18 @@ function openAllowedExternal(url) {
   }
 }
 
+function serialPortKey(pathName) {
+  const value = String(pathName || '');
+  return process.platform === 'win32' ? value.toUpperCase() : value;
+}
+
+function isSupportedSerialPath(pathName) {
+  if (typeof pathName !== 'string' || !pathName) return false;
+  if (process.platform === 'win32') return /^COM\d+$/i.test(pathName);
+  if (process.platform === 'darwin') return pathName.startsWith('/dev/tty.');
+  return pathName.startsWith('/dev/');
+}
+
 function setupSerialAccess(window) {
   const session = window.webContents.session;
 
@@ -160,8 +172,8 @@ function setupSerialAccess(window) {
       dialog.showMessageBox(window, {
         type: 'warning',
         title: 'No serial ports detected',
-        message: 'Signal Outpost CPS did not receive any COM ports from Windows.',
-        detail: 'If Device Manager shows COM3, reconnect the cable and restart the CPS. Close any other program currently using the port.',
+        message: 'Signal Outpost CPS did not find any serial ports.',
+        detail: 'Reconnect the programming cable, choose Refresh list, and close any other program using the port. On macOS, check that the cable driver exposes a /dev/tty.* device.',
         buttons: ['OK'],
         noLink: true,
       }).then(() => callback(''), () => callback(''));
@@ -178,7 +190,7 @@ function setupSerialAccess(window) {
       type: 'question',
       title: 'Choose radio programming port',
       message: 'Select the programming cable or radio serial port.',
-      detail: ports.length ? 'Only the selected serial device is shared with the CPS.' : 'No serial ports are currently available.',
+      detail: 'Only the selected serial device is shared with the CPS.',
       buttons,
       cancelId: buttons.length - 1,
       defaultId: 0,
@@ -229,7 +241,7 @@ function setupNativeSerialAccess() {
   ipcMain.handle('signal-outpost:serial-list', async (event) => {
     if (!trusted(event)) throw new Error('Serial access is limited to Signal Outpost CPS.');
     const ports = await SerialPort.list();
-    return ports.filter((port) => /^COM\d+$/i.test(port.path || '')).map((port) => ({
+    return ports.filter((port) => isSupportedSerialPath(port.path)).map((port) => ({
       path: port.path,
       friendlyName: port.friendlyName || port.manufacturer || '',
       manufacturer: port.manufacturer || '',
@@ -240,11 +252,11 @@ function setupNativeSerialAccess() {
   });
   ipcMain.handle('signal-outpost:serial-open', async (event, pathName, baudRate) => {
     if (!trusted(event)) throw new Error('Serial access is limited to Signal Outpost CPS.');
-    if (typeof pathName !== 'string' || !/^COM\d+$/i.test(pathName)) throw new Error('Choose a Windows COM port from the CPS list.');
+    if (!isSupportedSerialPath(pathName)) throw new Error('Choose a serial port from the CPS list.');
     const listed = await SerialPort.list();
-    const portInfo = listed.find((port) => (port.path || '').toUpperCase() === pathName.toUpperCase());
-    if (!portInfo) throw new Error(`${pathName} is no longer available. Refresh the COM port list and select it again.`);
-    const key = pathName.toUpperCase();
+    const key = serialPortKey(pathName);
+    const portInfo = listed.find((port) => serialPortKey(port.path) === key && isSupportedSerialPath(port.path));
+    if (!portInfo) throw new Error(`${pathName} is no longer available. Refresh the serial port list and select it again.`);
     const existing = nativeSerialPorts.get(key);
     if (existing?.port.isOpen) throw new Error(`${pathName} is already open in the CPS.`);
 
@@ -278,7 +290,7 @@ function setupNativeSerialAccess() {
   });
   ipcMain.handle('signal-outpost:serial-write', async (event, pathName, data) => {
     if (!trusted(event)) throw new Error('Serial access is limited to Signal Outpost CPS.');
-    const active = nativeSerialPorts.get(String(pathName).toUpperCase())?.port;
+    const active = nativeSerialPorts.get(serialPortKey(pathName))?.port;
     if (!active?.isOpen) throw new Error(`${pathName} is not open.`);
     const bytes = Buffer.from(data);
     await new Promise((resolve, reject) => active.write(bytes, (error) => {
@@ -288,7 +300,7 @@ function setupNativeSerialAccess() {
   });
   ipcMain.handle('signal-outpost:serial-close', async (event, pathName) => {
     if (!trusted(event)) throw new Error('Serial access is limited to Signal Outpost CPS.');
-    const key = String(pathName).toUpperCase();
+    const key = serialPortKey(pathName);
     const active = nativeSerialPorts.get(key)?.port;
     if (!active) return;
     await new Promise((resolve, reject) => active.close((error) => error ? reject(error) : resolve()));
@@ -376,16 +388,18 @@ function setApplicationMenu(window) {
         { label: 'About Signal Outpost CPS', role: 'about' },
         { type: 'separator' },
         {
-          label: 'Check for Updates…',
+          label: process.platform === 'darwin' ? 'Get Updates from GitHub…' : 'Check for Updates…',
           click: () => checkForUpdates(true),
         },
-        {
-          label: 'Restart to Install Update',
-          enabled: false,
-          id: 'install-update',
-          click: () => autoUpdater.quitAndInstall(),
-        },
-        { type: 'separator' },
+        ...(process.platform === 'darwin' ? [] : [
+          {
+            label: 'Restart to Install Update',
+            enabled: false,
+            id: 'install-update',
+            click: () => autoUpdater.quitAndInstall(),
+          },
+          { type: 'separator' },
+        ]),
         { role: 'quit' },
       ],
     },
@@ -414,6 +428,21 @@ function updateMenuState() {
 }
 
 function checkForUpdates(showResult) {
+  if (process.platform === 'darwin') {
+    if (!showResult) return;
+    dialog.showMessageBox(mainWindow, {
+      type: 'info',
+      title: 'Get Signal Outpost CPS updates',
+      message: 'Download the latest macOS version from GitHub Releases.',
+      detail: 'Mac versions are installed manually. Quit Signal Outpost CPS, replace it in Applications, and reopen it.',
+      buttons: ['Open GitHub Releases', 'Later'],
+      defaultId: 0,
+      cancelId: 1,
+    }).then(({ response }) => {
+      if (response === 0) shell.openExternal('https://github.com/kq4esz/SignalOutpost/releases/latest');
+    }).catch(() => {});
+    return;
+  }
   if (!app.isPackaged) {
     if (showResult && mainWindow) {
       dialog.showMessageBox(mainWindow, {
@@ -446,6 +475,8 @@ function checkForUpdates(showResult) {
 }
 
 function setupUpdater() {
+  // Unsigned macOS builds cannot use electron-updater; the app menu opens the manual release download instead.
+  if (process.platform === 'darwin') return;
   autoUpdater.autoDownload = true;
   autoUpdater.autoInstallOnAppQuit = false;
   autoUpdater.allowDowngrade = false;
@@ -489,15 +520,12 @@ async function createWindow() {
     return;
   }
 
-  mainWindow = new BrowserWindow({
+  const windowOptions = {
     width: 1440,
     height: 960,
     minWidth: 980,
     minHeight: 700,
     title: 'Signal Outpost CPS',
-    icon: app.isPackaged
-      ? path.join(process.resourcesPath, 'icon.ico')
-      : path.join(__dirname, '..', 'build', 'icon.ico'),
     webPreferences: {
       preload: path.join(__dirname, 'preload.cjs'),
       contextIsolation: true,
@@ -505,7 +533,13 @@ async function createWindow() {
       sandbox: true,
       webSecurity: true,
     },
-  });
+  };
+  if (process.platform !== 'darwin') {
+    windowOptions.icon = app.isPackaged
+      ? path.join(process.resourcesPath, 'icon.ico')
+      : path.join(__dirname, '..', 'build', 'icon.ico');
+  }
+  mainWindow = new BrowserWindow(windowOptions);
   setApplicationMenu(mainWindow);
   setupSerialAccess(mainWindow);
   mainWindow.webContents.setWindowOpenHandler(({ url }) => {

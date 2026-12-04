@@ -23,7 +23,7 @@
 			<span><strong><span class="offline-signal">Signal</span> Outpost</strong><small>by KQ4ESZ</small></span>
 		</a>
 		<div class="offline-header-tools">
-			<button id="serial-port-choice" class="serial-port-choice" type="button">Choose COM port</button>
+			<button id="serial-port-choice" class="serial-port-choice" type="button">Choose serial port</button>
 			<span id="serial-port-status" class="serial-port-status" role="status">No port selected</span>
 			<button class="theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme">◐</button>
 		</div>
@@ -31,9 +31,9 @@
 </header>
 <dialog id="serial-port-dialog" class="serial-port-dialog" aria-labelledby="serial-port-dialog-title">
 	<div class="serial-port-dialog-content">
-		<h2 id="serial-port-dialog-title">Choose a Windows COM port</h2>
+		<h2 id="serial-port-dialog-title">Choose a serial port</h2>
 		<p id="serial-port-dialog-help">Select an installed serial port. The radio connection opens only when you start a read, write, or firmware operation.</p>
-		<label for="serial-port-list">Available COM ports</label>
+		<label for="serial-port-list">Available serial ports</label>
 		<select id="serial-port-list" size="7" aria-describedby="serial-port-dialog-help"></select>
 		<p id="serial-port-dialog-error" class="serial-port-dialog-error" role="status" hidden></p>
 		<div class="serial-port-dialog-actions">

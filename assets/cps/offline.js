@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 KQ4ESZ
-import { NativeComPort } from "./native-serial.js";
+import { NativeSerialPort } from "./native-serial.js";
 
 const root = document.documentElement;
 try {
@@ -39,8 +39,9 @@ const showSerialDialogError = (message) => {
 
 const fillSerialList = (ports) => {
 	discoveredSerialPorts = [...ports].sort((a, b) => {
-		const number = (path) => Number(path.match(/^COM(\d+)$/i)?.[1] || 0);
-		return number(a.path) - number(b.path);
+		const windowsPortNumber = (path) => Number(path.match(/^COM(\d+)$/i)?.[1] || 0);
+		const numberOrder = windowsPortNumber(a.path) - windowsPortNumber(b.path);
+		return numberOrder || a.path.localeCompare(b.path, undefined, { numeric: true, sensitivity: "base" });
 	});
 	serialList.replaceChildren(...discoveredSerialPorts.map((port) => {
 		const option = document.createElement("option");
@@ -50,24 +51,27 @@ const fillSerialList = (ports) => {
 		return option;
 	}));
 	if (discoveredSerialPorts.length) {
-		serialList.selectedIndex = Math.max(0, discoveredSerialPorts.findIndex((port) => port.path.toUpperCase() === "COM4"));
+		const preferredIndex = window.signalOutpostNative?.platform === "win32"
+			? discoveredSerialPorts.findIndex((port) => port.path.toUpperCase() === "COM4")
+			: -1;
+		serialList.selectedIndex = preferredIndex >= 0 ? preferredIndex : 0;
 		serialConfirm.disabled = false;
 		serialDialogError.hidden = true;
 	} else {
 		serialConfirm.disabled = true;
-		showSerialDialogError("Windows returned no COM ports to the CPS. Check that the port is present in Device Manager, then choose Refresh list.");
+		showSerialDialogError("No serial ports were found. Reconnect the programming cable, then choose Refresh list.");
 	}
 };
 
 document.getElementById("serial-port-refresh")?.addEventListener("click", async () => {
 	try {
-		serialDialogError.textContent = "Reading the Windows COM port list…";
+		serialDialogError.textContent = "Reading the serial port list…";
 		serialDialogError.hidden = false;
 		serialConfirm.disabled = true;
 		fillSerialList(await window.signalOutpostNative.listSerialPorts());
 	} catch (error) {
 		serialConfirm.disabled = true;
-		showSerialDialogError(`Could not read Windows COM ports: ${error?.message || error}`);
+		showSerialDialogError(`Could not read serial ports: ${error?.message || error}`);
 	}
 });
 
@@ -78,8 +82,8 @@ document.getElementById("serial-port-cancel")?.addEventListener("click", () => {
 
 serialConfirm?.addEventListener("click", () => {
 	const portInfo = discoveredSerialPorts.find((port) => port.path === serialList.value);
-	if (!portInfo) return showSerialDialogError("Select a COM port from the list first.");
-	window.__signalOutpostPreferredSerialPort = new NativeComPort(portInfo);
+	if (!portInfo) return showSerialDialogError("Select a serial port from the list first.");
+	window.__signalOutpostPreferredSerialPort = new NativeSerialPort(portInfo);
 	window.__signalOutpostSerialLabel = portInfo.path;
 	nativePortChosen = true;
 	showSerialPort(window.__signalOutpostPreferredSerialPort);
@@ -97,14 +101,14 @@ serialButton?.addEventListener("click", async () => {
 		serialButton.disabled = true;
 		serialButton.textContent = "Finding ports…";
 	}
-	if (serialStatus) serialStatus.textContent = window.signalOutpostNative ? "Reading installed Windows COM ports…" : "Opening the browser serial port chooser…";
+	if (serialStatus) serialStatus.textContent = window.signalOutpostNative ? "Reading installed serial ports…" : "Opening the browser serial port chooser…";
 	try {
 		if (window.signalOutpostNative) {
 			serialDialogError.hidden = true;
 			fillSerialList(await window.signalOutpostNative.listSerialPorts());
 			serialDialog.showModal();
 		} else if (serial) {
-			// Local browser copy fallback. The desktop app uses Windows' native COM list above.
+			// Local browser copy fallback. The desktop app uses the operating system's native serial list above.
 			const port = await serial.requestPort();
 			window.__signalOutpostPreferredSerialPort = port;
 			window.__signalOutpostSerialLabel = "Selected serial port";
@@ -117,13 +121,13 @@ serialButton?.addEventListener("click", async () => {
 		if (serialStatus) {
 			serialStatus.classList.remove("selected");
 			serialStatus.textContent = error?.name === "NotFoundError" && !window.signalOutpostNative
-				? "This browser cannot see the cable. Open the installed Signal Outpost CPS to list Windows COM ports."
+				? "This browser cannot see the cable. Open Signal Outpost CPS to list installed serial ports."
 				: `Port list failed: ${error?.message || error}`;
 		}
 	} finally {
 		if (serialButton) {
 			serialButton.disabled = false;
-			serialButton.textContent = "Choose COM port";
+			serialButton.textContent = "Choose serial port";
 		}
 	}
 });

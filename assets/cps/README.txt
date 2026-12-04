@@ -1,15 +1,22 @@
 Signal Outpost CPS — offline DM-32UV and MD-UV380 programmer
 
-START
-1. Install Signal-Outpost-CPS-1.1.6-x64-Setup.exe and open Signal Outpost CPS from the Start menu.
-2. Use Choose COM port to select the programming cable from the Windows COM port list. The desktop app can list ports such as COM4 even when Chromium's device picker omits the adapter.
+WINDOWS
+1. Install Signal-Outpost-CPS-1.1.7-x64-Setup.exe and open Signal Outpost CPS from the Start menu.
+2. Choose serial port to select the programming cable from the native Windows port list (COM3, COM4, and so on).
 3. Use Read from Radio or Write to Radio for codeplug work, choose Satellite TLE to program local orbital data, or choose Firmware to install a local DM-32UV image.
 
-The optional Launch-Signal-Outpost-CPS.cmd browser launcher is a Web Serial fallback. Browser security prevents it from listing every Windows COM port; if the cable is missing from the browser chooser, use the installed desktop app.
+MACOS
+1. Download the macOS DMG matching your Mac: arm64 for Apple silicon (M1/M2/M3/M4), or x64 for Intel.
+2. Open the DMG and drag Signal Outpost CPS to Applications.
+3. The preview app is not Apple-signed or notarized. On first launch, macOS may block it; after trying to open it, allow it in System Settings > Privacy & Security > Open Anyway.
+4. Choose serial port to select a /dev/tty.* programming cable. If the cable does not appear, install its macOS USB-serial driver and choose Refresh list.
+5. macOS updates are installed manually: download the latest DMG from GitHub Releases, quit the CPS, and replace the app in Applications.
+
+USE
+The optional Launch-Signal-Outpost-CPS.cmd browser launcher is a Web Serial fallback for Windows. Browser security can limit which ports it lists; the desktop app uses the operating system's native serial port list.
 
 The CPS works offline. Keep the radio connected only when you are ready to read or write it. Directly opening index.html
-with file:// is unsupported. The optional browser launcher uses Web Serial and may not show every Windows COM port;
-the installed desktop app uses Windows' native COM port list.
+with file:// is unsupported.
 
 YSF PROGRAMMING
 YSF is a selectable conventional channel mode alongside DMR, P25, and NXDN. Enter the channel RX/TX frequencies and
@@ -30,7 +37,7 @@ the battery charged and cable connected throughout the transfer. The CPS does no
 
 SATELLITE TLE PROGRAMMING
 The Satellite TLE tool accepts named TLE catalogs from a local file or pasted text. It validates orbital records,
-then writes the checked satellites and their bundled FM frequency profiles to the radio over the selected COM port.
+then writes the checked satellites and their bundled FM frequency profiles to the radio over the selected serial port.
 The list and default checks appear automatically from the included 2026-11-28 TLE snapshot (AMSAT daily bulletin;
 IO-86 from SatNOGS). Load a newer local catalog when available; TLEs more than 30 days old cannot be programmed.
 The radio must run firmware with the SATELLITE_TLE feature. The write replaces the radio's satellite TLE and profile

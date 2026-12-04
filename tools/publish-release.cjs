@@ -37,11 +37,18 @@ function releaseFiles() {
 	const files = fs.readdirSync(output, { withFileTypes: true })
 		.filter((entry) => entry.isFile() && (
 			entry.name === 'latest.yml' ||
-			/^Signal-Outpost-CPS-.*-Setup\.exe(?:\.blockmap)?$/.test(entry.name)
+			/^Signal-Outpost-CPS-.*-Setup\.exe(?:\.blockmap)?$/.test(entry.name) ||
+			/^Signal-Outpost-CPS-.*-(?:arm64|x64)-macOS\.dmg$/.test(entry.name)
 		))
 		.map((entry) => path.join(output, entry.name));
 	if (!files.some((file) => file.endsWith('.exe')) || !files.some((file) => path.basename(file) === 'latest.yml')) {
 		throw new Error('The release directory must contain the Windows installer and latest.yml.');
+	}
+	const version = require('../package.json').version;
+	const macPackages = new Set(files.map((file) => path.basename(file)));
+	if ([`Signal-Outpost-CPS-${version}-arm64-macOS.dmg`, `Signal-Outpost-CPS-${version}-x64-macOS.dmg`]
+		.some((name) => !macPackages.has(name))) {
+		throw new Error('The release directory must contain both Apple silicon and Intel macOS DMGs.');
 	}
 	files.push(...fs.readdirSync(firmware, { withFileTypes: true })
 		.filter((entry) => entry.isFile())

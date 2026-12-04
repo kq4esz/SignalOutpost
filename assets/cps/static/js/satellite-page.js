@@ -192,10 +192,10 @@ pushButton.addEventListener("click", async () => {
 		const names = bundle.records.map((record) => record.name).join(", ");
 		if (!window.confirm(`Replace the radio's satellite TLE inventory with these ${bundle.records.length} satellites?\n\n${names}\n\nOther installed satellites will be removed. The codeplug channels and zones will not change.`)) return;
 		const port = preferredRadioPort(filters);
-		if (!port) throw new Error("Choose the radio's COM port with the button at the top of the CPS, then try again.");
+		if (!port) throw new Error("Choose the radio's serial port with the button at the top of the CPS, then try again.");
 		await releaseRadioForSatellite();
 		if (port.__signalOutpostNativeSerial === true ? port.isOpen : !!port.readable)
-			throw new Error("This COM port is still open in the Firmware tool or another program. Finish that radio operation before programming satellites.");
+			throw new Error("This serial port is still open in the Firmware tool or another program. Finish that radio operation before programming satellites.");
 		setStatus("Connecting to the selected radio…");
 		stream = await SerialStream.open(port);
 		const link = new Link(stream);

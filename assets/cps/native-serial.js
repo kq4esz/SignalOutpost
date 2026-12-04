@@ -1,11 +1,12 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 KQ4ESZ
-// Adapts the Electron main-process Windows COM transport to the Web Serial port shape used by the radio tools.
+// Adapts the Electron main-process native serial transport to the Web Serial port shape used by the radio tools.
 
 const bridge = () => window.signalOutpostNative;
 const usbId = (value) => value == null ? undefined : Number.parseInt(String(value).replace(/^0x/i, ""), 16);
+const portKey = (value) => bridge()?.platform === "win32" ? String(value).toUpperCase() : String(value);
 
-export class NativeComPort {
+export class NativeSerialPort {
 	constructor(info) {
 		this.path = info.path;
 		this.info = info;
@@ -30,7 +31,7 @@ export class NativeComPort {
 	async open({ baudRate = 115200 } = {}) {
 		if (this.isOpen) throw new DOMException("The port is already open.", "InvalidStateError");
 		const api = bridge();
-		if (!api) throw new DOMException("The Windows COM bridge is unavailable.", "NotSupportedError");
+		if (!api) throw new DOMException("The native serial bridge is unavailable.", "NotSupportedError");
 		this.closing = false;
 		this.readable = new ReadableStream({
 			start: (controller) => { this.controller = controller; },
@@ -42,16 +43,16 @@ export class NativeComPort {
 		});
 		this.unsubscribers = [
 			api.onSerialData((event) => {
-				if (event?.path !== this.path.toUpperCase() || !this.controller || this.closing) return;
+				if (portKey(event?.path) !== portKey(this.path) || !this.controller || this.closing) return;
 				this.controller.enqueue(new Uint8Array(event.data));
 			}),
 			api.onSerialError((event) => {
-				if (event?.path !== this.path.toUpperCase() || this.closing) return;
-				this.fail(event.message || "The COM port reported an error.");
+				if (portKey(event?.path) !== portKey(this.path) || this.closing) return;
+				this.fail(event.message || "The serial port reported an error.");
 			}),
 			api.onSerialClosed((event) => {
-				if (event?.path !== this.path.toUpperCase() || this.closing) return;
-				this.fail("The COM port was disconnected.");
+				if (portKey(event?.path) !== portKey(this.path) || this.closing) return;
+				this.fail("The serial port was disconnected.");
 			}),
 		];
 		try {

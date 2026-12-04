@@ -1,3 +1,16 @@
+## v1.1.7 — Add macOS desktop support
+
+### Added
+
+- Added native macOS serial port discovery for USB programming cables and generalized the serial port chooser for Windows and macOS.
+- Added separate macOS DMG builds for Apple silicon and Intel Macs, with the app icon and Applications install shortcut.
+- Added manual Mac update access from the app menu; Windows keeps its existing automatic updater.
+
+### Notes
+
+- The preview macOS builds are not Apple-signed or notarized. Gatekeeper may require an approval in Privacy & Security when first opened.
+- macOS updates are manual until Apple Developer ID signing is configured; Windows updates remain automatic.
+
 ## v1.1.6 — Add the menu icon firmware build
 
 ### Added
