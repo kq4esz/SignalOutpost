@@ -1,3 +1,18 @@
+## v1.1.8 — DM-32UV FM Radio UI firmware
+
+### Added
+
+- Added DM-32UV firmware v26.12.4 to the CPS firmware release catalog with its matching manifest and checksum.
+- The firmware installer writes the application image and preserves the radio's codec.
+
+### Changed
+
+- Refined the radio's FM Radio screen with a clearer frequency display, band scale, signal status, station/RDS text, and mono/stereo state.
+
+### Notes
+
+- Windows CPS installs continue to update automatically. macOS installers remain manual.
+
 ## v1.1.7 — Add macOS desktop support
 
 ### Added

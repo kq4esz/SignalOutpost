@@ -1,2 +1,2 @@
-40b745e2989f527b5eaac12e29f6f346120da981ef75c5f16dcf7bb6e8166c31  signal-outpost-dm32uv-v26.12.1-menu-icons.bin
-a318fbccc1234e8cbe7874728e8479c27ac62839930bad2781a69b863c7e03c6  signal-outpost-dm32uv-v26.12.1-menu-icons.json
+9d366a845b09dd838407da389e5171dd7b2c9b14f6250a9d79770bef679a8935  signal-outpost-dm32uv-v26.12.4-fm-radio-ui.bin
+eabf827ad0476185e643a992ee2f40a6da9e3ba1b44a5193ab92335df727b31c  signal-outpost-dm32uv-v26.12.4-fm-radio-ui.json
