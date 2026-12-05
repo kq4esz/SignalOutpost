@@ -2,17 +2,18 @@
   "format": "rfoundry-release/1",
   "board": "dm32",
   "board_name": "Baofeng DM-32UV",
-  "version": "v26.12.4",
+  "version": "v1.0.1",
   "git": "b4c6d8b1-dirty",
+  "git_full": "b4c6d8b1-dirty",
   "image": {
-    "file": "signal-outpost-dm32uv-v26.12.4-fm-radio-ui.bin",
-    "size": 722096,
-    "sha256": "9d366a845b09dd838407da389e5171dd7b2c9b14f6250a9d79770bef679a8935"
+    "file": "signal-outpost-dm32-v1.0.1.bin",
+    "size": 722928,
+    "sha256": "c376b8bb4f142ba94136535387e87950a6904842588336e4b8b4835135109c7c"
   },
   "ranges": [
     {
       "addr": "0x0300C000",
-      "size": 722096
+      "size": 722928
     }
   ],
   "sectors": [
@@ -33,9 +34,9 @@
     "keep_supported": false
   },
   "features": "FM,SUBTONE,DMR,DMR_PRIVACY,DMR_TALKER_ALIAS,DMR_ROAMING,DMR_TRUNK,DMR_TRUNK_TX,DMR_TRUNK_SUPL,DMR_TRUNK_GW,DMR_IP_GATEWAY,DMR_UDP_COMPRESS,NET_TCP,NET_KISS,NET_HTTP,NET_HTTP_GZIP,NET_WEBCTL,NET_RIGCTL,NET_APRSIS,MDNS,TFTP,IDDB_COMPACT,SNMP,SFR,SFR_DUALPATH_RX,SFR_CWID,TASK_STACKS,HOSTLINK,NET_PPP,HOTSPOT,DEBUGLINK,CPS_OPENFW,CPS_FAST,VFO,VFO_FM,VFO_DMR,DIAG,FONT_XL,FONT_AA,FONT_BIG,LANG_ES,UI_COLOR,UI_SETTINGS,SCAN,DUAL_WATCH,BEEP,SIG_TONES,FM_TX_TONES,DTMF,RX_EXT,REF_TRIM,BATTERY_SAVE,GPS,STUB_ENTRY,CRASH_LOG,CRASH_SCREEN,WATCHDOG,FAULT_TRACE,AM_RX,BCAST_FM,APRS,APRS_AFSK,APRS_DMR,APRS_RX,APRS_IGATE,SSTV,CW,GPS_SKY,SATELLITE_TLE,KEY_ASSIGN,CHANNEL_LIST,CHANNEL_EDIT,ZONE_EDIT,CONTACT_EDIT,P25,P25_TRUNK,NXDN,YSF",
+  "variant": "dm32-sstv-aprs-hotspot-sfr-wake2",
+  "off": "AIR_RAW,BACKLIGHT_TEST,CRASH_REPORT,DMR_ARS,DMR_CONTROL_STATION,DMR_EMERGENCY,DMR_GPS,DMR_LRRP,DMR_SIGNALING,DMR_SMS,DMR_TMS,HOTSPOT_SPLIT,LANG_DEFAULT_ES,LANG_DEFAULT_FR,LANG_DEFAULT_IT,LANG_DEFAULT_ZH,LANG_FR,LANG_IT,LANG_ZH,NET_USRP,TFTP_IDDB,USB_SERIAL_REQUEST,VIBRATE,VOICE_CAPTURE,ZONE_SHARE",
   "toolchain": "csky-elf-gcc (GCC) 14.2.0",
-  "variant": "dm32-sstv-aprs-hotspot-sfr",
-  "off": "USB_SERIAL_REQUEST,DMR_GPS,DMR_SMS,DMR_TMS,DMR_ARS,DMR_LRRP,DMR_SIGNALING,DMR_EMERGENCY,VOICE_CAPTURE,ZONE_SHARE,NET_USRP,TFTP_IDDB,DMR_CONTROL_STATION,HOTSPOT_SPLIT,BACKLIGHT_TEST,LANG_IT,LANG_FR,LANG_ZH,LANG_DEFAULT_ES,LANG_DEFAULT_IT,LANG_DEFAULT_FR,LANG_DEFAULT_ZH,VIBRATE,CRASH_REPORT,AIR_RAW",
-  "display_name": "Signal Outpost — DM-32UV — v26.12.4 FM Radio UI",
-  "feature_notes": "Refined the FM Radio screen with a prominent tuned frequency, band scale, signal status, station/RDS text, and mono/stereo state. Application firmware only; the CPS stub preserves the radio codec."
+  "display_name": "Signal Outpost — DM-32UV — v1.0.1",
+  "feature_notes": "DMR repeater wake reliability update: sends two BS_Dwn_Act activation bursts per wake attempt. Retains DMR, P25, NXDN, YSF, APRS, SSTV, GPS and TLE features. Application image only; use the CPS stub route. The radio has shown improved DMR repeater access in initial field testing; continued testing is recommended."
 }

@@ -317,9 +317,19 @@ function setupNativeSerialAccess() {
     if (!Array.isArray(releases)) throw new Error('GitHub returned an unexpected firmware release list.');
 
     firmwareReleaseAssets.clear();
+    const latestFirmwareRelease = releases.find((release) => {
+      if (release.draft || !Array.isArray(release.assets)) return false;
+      return release.assets.some((image) => {
+        if (!/\.bin$/i.test(image.name) || !/dm32/i.test(image.name) || image.state !== 'uploaded') return false;
+        const digest = String(image.digest || '').replace(/^sha256:/i, '').toLowerCase();
+        if (RETIRED_FIRMWARE_IMAGES.has(image.name.toLowerCase()) || RETIRED_FIRMWARE_DIGESTS.has(digest)) return false;
+        const manifest = release.assets.find((asset) => asset.name.toLowerCase() === image.name.replace(/\.bin$/i, '.json').toLowerCase());
+        return Boolean(manifest && manifest.state === 'uploaded');
+      });
+    });
     const catalog = [];
     const seenImages = new Set();
-    for (const release of releases) {
+    for (const release of latestFirmwareRelease ? [latestFirmwareRelease] : []) {
       if (release.draft || !Array.isArray(release.assets)) continue;
       for (const image of release.assets.filter((asset) => {
         if (!/\.bin$/i.test(asset.name) || !/dm32/i.test(asset.name)) return false;

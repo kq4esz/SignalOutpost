@@ -1,20 +1,14 @@
-# Current DM-32UV firmware
+# Signal Outpost DM-32UV firmware v1.0.1
 
-- Board: Baofeng DM-32UV (`dm32`)
-- Firmware version: `v26.12.4`
-- CPS display name: Signal Outpost — DM-32UV — v26.12.4 FM Radio UI
-- Image: `signal-outpost-dm32uv-v26.12.4-fm-radio-ui.bin`
+- CPS display name: `Signal Outpost — DM-32UV — v1.0.1`
+- Image: `signal-outpost-dm32-v1.0.1.bin`
+- Image size: 722,928 bytes
+- Image SHA-256: `c376b8bb4f142ba94136535387e87950a6904842588336e4b8b4835135109c7c`
 - Build ID: `b4c6d8b1-dirty`
-- Variant: `dm32-sstv-aprs-hotspot-sfr`
-- Image size: 722,096 bytes
-- Image SHA-256: `9d366a845b09dd838407da389e5171dd7b2c9b14f6250a9d79770bef679a8935`
-- Codec: not included; this is application firmware only
-- Flash route: RadioFoundry stub
+- Variant: `dm32-sstv-aprs-hotspot-sfr-wake2`
+- Codec: not included; application image only
+- Flash route: Signal Outpost CPS stub
 
-This build refines the FM Radio screen with a prominent tuned frequency, band scale, signal status, station/RDS text, and mono/stereo state.
+This firmware sends two BS_Dwn_Act bursts during DMR repeater wake attempts. It retains DMR, P25, NXDN, YSF, APRS, SSTV, GPS, and satellite TLE features. The application image does not modify the bootloader or codec slot.
 
-The CPS checks the image against its matching manifest before flashing. Use the stub route on a radio already running
-compatible Signal Outpost firmware; the stub writes the application image while keeping the codec slot intact. Back up
-the codeplug first and keep the radio powered and connected until flashing finishes. Keep a known-good recovery path.
-
-No stock firmware or codec binary is included in this package.
+Initial radio testing showed improved DMR repeater access. Continued field testing is in progress. Back up the codeplug and do not disconnect power or the programming cable during flashing.

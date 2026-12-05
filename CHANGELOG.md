@@ -1,3 +1,19 @@
+## v1.1.9 — DM-32UV DMR wake reliability
+
+### Added
+
+- Published Signal Outpost DM-32UV firmware v1.0.1 with the DMR repeater wake update and the established CPS display name.
+
+### Changed
+
+- The firmware selector now lists the newest release containing a valid DM-32UV image and matching manifest, so older firmware versions are no longer offered in the dropdown.
+- The firmware package contains the application image only and preserves the radio's existing codec slot through the CPS stub route.
+
+### Notes
+
+- Initial radio testing showed improved DMR repeater access; further field testing is ongoing.
+- The CPS installer updates to v1.1.9 and keeps archived CPS releases available on GitHub.
+
 ## v1.1.8 — DM-32UV FM Radio UI firmware
 
 ### Added
