@@ -1,3 +1,16 @@
+## v1.1.11 — Roll back DM-32UV test firmware
+
+### Changed
+
+- Reverted the current CPS firmware catalog to the previously published DM-32UV v1.0.1 while investigating a reported startup loop in v1.0.2.
+- Removed v1.0.2 from the current firmware selection pending diagnosis.
+
+### Notes
+
+- The v1.0.2 release remains archived for investigation; do not install it while this issue is unresolved.
+- v1.0.1 is an application-only image and uses the CPS stub route to preserve the radio's installed codec.
+- Windows updates remain automatic; macOS users can download the v1.1.11 installer from the release page.
+
 ## v1.1.10 — DM-32UV run-core test fixes
 
 ### Added
