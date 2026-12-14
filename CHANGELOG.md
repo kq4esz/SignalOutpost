@@ -1,3 +1,16 @@
+## v1.1.10 — DM-32UV run-core test fixes
+
+### Added
+
+- Published Signal Outpost DM-32UV firmware v1.0.2 with the latest run-core fixes for radio scan timing and APRS dual-watch progression.
+- Added the matching firmware manifest and SHA-256 checksum so the CPS can offer and validate the image on other computers.
+
+### Notes
+
+- This is a test firmware build. Host run-core checks passed; verify radio behavior on the DM-32UV before relying on it in the field.
+- The release contains an application image only and preserves the radio's installed codec through the CPS stub route.
+- The CPS installer updates to v1.1.10; Windows continues to update automatically and macOS updates remain manual.
+
 ## v1.1.9 — DM-32UV DMR wake reliability
 
 ### Added
